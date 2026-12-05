@@ -226,4 +226,5 @@ This project deliberately avoids faking capabilities:
 - **Weight fields are kept separate** (estimated / actual / received / accepted /
   rejected / processed) so no value silently overwrites another.
 #   s m a r t V e g  
+ #   s m a r t V e g  
  
