@@ -1,0 +1,1348 @@
+# PROJECT: SMARTVEG
+## AI-Driven Smart Vegetable Waste Collection and Resource Recovery Management System
+
+You are an expert full-stack software architect, UI/UX designer, frontend developer, backend developer, database engineer, and AI/ML engineer.
+
+Your task is to design and develop a complete, production-style, responsive web application called SmartVeg.
+
+SmartVeg is an AI-powered vegetable-market waste management platform that connects vegetable distributors, market administrators, collection drivers, and processing facilities.
+
+The application must help users register vegetable waste, classify it using AI-assisted image recognition, organize collection requests, assign vehicles, optimize collection routes, track waste batches, record facility processing, and generate environmental impact reports.
+
+Build a fully functional application with a modern frontend, working backend APIs, MySQL database integration, authentication, role-based permissions, and AI/ML integration.
+
+Do not create only a static UI or a frontend prototype.
+
+The final application must be structured so that it can be developed, tested, demonstrated, and extended into a real-world project.
+
+---
+
+# 1. TECHNOLOGY STACK
+
+Use the following technologies throughout the project.
+
+## Frontend
+
+- Next.js with App Router
+- React.js
+- TypeScript
+- Tailwind CSS
+- Framer Motion for subtle animations
+- Lucide React for icons
+- Recharts for analytics and charts
+- React Leaflet for interactive maps
+- React Hook Form for forms
+- Zod for frontend validation
+- Zustand for lightweight client-side state management
+
+Use reusable components, layouts, custom hooks, and a clean folder structure.
+
+## Backend
+
+- Python
+- FastAPI
+- Pydantic
+- SQLAlchemy
+- Alembic
+- JWT authentication
+- Argon2 password hashing
+
+The backend must expose REST APIs for all major application operations.
+
+Use FastAPI as the central backend API connecting the frontend, MySQL database, AI services, route optimization services, and external integrations.
+
+## Database
+
+Use MySQL 8.0 or later.
+
+Use SQLAlchemy ORM for database operations and Alembic for database migrations.
+
+Do not use PostgreSQL or MongoDB.
+
+Store all structured application data in MySQL.
+
+## AI and Machine Learning
+
+- Python
+- PyTorch
+- Torchvision
+- OpenCV
+- Scikit-learn
+- Google OR-Tools
+- NumPy
+- Pandas
+
+Use PyTorch for vegetable image classification and Google OR-Tools for vehicle route optimization.
+
+## Maps and Location
+
+- React Leaflet
+- Leaflet
+- OpenStreetMap
+- OSRM for route calculation
+
+Use simulated vehicle coordinates for the initial demonstration if live GPS integration is unavailable.
+
+## File Storage
+
+Use Cloudinary for vegetable images and collection proof photos.
+
+Store the image URLs and metadata in MySQL.
+
+If Cloudinary credentials are unavailable, provide a configurable local development storage option.
+
+## Development and Deployment
+
+- Git
+- GitHub
+- Docker
+- Docker Compose
+- Vercel for frontend deployment
+- Render for backend deployment
+- MySQL for the database
+- Postman for API testing
+
+---
+
+# 2. PROJECT OBJECTIVE
+
+Develop a complete digital system that manages vegetable waste from the point of generation to the final processing facility.
+
+The application must support the following process:
+
+1. A distributor registers vegetable waste.
+2. The system analyzes the uploaded image using AI.
+3. The distributor or administrator verifies the classification.
+4. A collection request is created.
+5. The administrator assigns a suitable vehicle.
+6. The system optimizes the collection route.
+7. The driver collects the waste and records the actual weight.
+8. The driver delivers the batch to the processing facility.
+9. The facility operator verifies the received quantity.
+10. The facility records the processing method and output.
+11. The administrator monitors the entire workflow.
+12. The system generates operational and environmental reports.
+
+Every important action must be recorded with a timestamp.
+
+The system must maintain a complete history of each waste request and batch.
+
+---
+
+# 3. USER ROLES AND PERMISSIONS
+
+Implement four separate role-based interfaces.
+
+## A. Distributor
+
+The distributor represents a vegetable seller or market stall owner.
+
+Features:
+
+- Register and log in.
+- Manage profile and stall information.
+- Register vegetable waste.
+- Upload vegetable images.
+- Select vegetable category.
+- Enter estimated quantity in kilograms.
+- Select vegetable condition.
+- Submit collection requests.
+- View request status.
+- Track assigned collection vehicles.
+- View collection history.
+- Receive notifications.
+- View personal waste statistics.
+
+The distributor must not be able to assign vehicles or modify facility processing records.
+
+## B. Collection Driver
+
+The driver handles collection and transportation.
+
+Features:
+
+- Log in to the driver dashboard.
+- View assigned collection requests.
+- View assigned vehicle details.
+- View optimized collection route.
+- View collection locations on an interactive map.
+- Open individual collection stops.
+- Confirm pickup.
+- Enter actual collected weight.
+- Upload pickup proof.
+- Scan or enter a QR code if implemented.
+- Confirm delivery to the processing facility.
+- View completed collection history.
+
+The driver must not be able to modify user accounts, assign vehicles, or change facility processing records.
+
+## C. Market Administrator
+
+The administrator manages the complete market operation.
+
+Features:
+
+- View the main administration dashboard.
+- Manage distributors.
+- Manage drivers.
+- Manage vehicles.
+- Manage processing facilities.
+- View all collection requests.
+- Verify AI-generated classifications.
+- Approve or reject collection requests.
+- Assign or reassign vehicles.
+- Optimize collection routes.
+- Monitor active collections.1111
+- View vehicle availability and capacity.
+- Monitor waste quantities by category.
+- View facility capacity.
+- View operational reports.
+- View environmental impact reports.
+- Manage user permissions.
+- View system audit logs.
+
+## D. Processing Facility Operator
+
+The facility operator handles waste reception and processing records.
+
+Features:
+
+- View incoming waste batches.
+- View expected deliveries.
+- Confirm batch receipt.
+- Enter actual received weight.
+- Record rejected or contaminated quantities.
+- Record inspection results.
+- Select processing method.
+- Enter processed input quantity.
+- Enter measured output quantity.
+- Record processing completion.
+- View processing history.
+
+The facility operator must not be able to assign vehicles or modify distributor accounts.
+
+---
+
+# 4. WEBSITE PAGES AND FRONTEND DESIGN
+
+Create a complete multi-page responsive web application.
+
+The UI must be modern, clean, professional, easy to understand, and visually consistent.
+
+Use the previously discussed SmartVeg visual design as the design reference.
+
+The design must use a green-and-white environmental theme with clean typography, rounded cards, subtle shadows, and vegetable-related illustrations.
+
+Do not create an overly futuristic dashboard.
+
+Avoid excessive animations, glowing effects, unnecessary gradients, complex visualizations, and decorative elements that reduce usability.
+
+The application should look like a real software product that could be used by vegetable-market staff.
+
+## A. Public Landing Page
+
+Create a modern landing page with:
+
+### Navbar
+
+- SmartVeg logo.
+- Home.
+- About.
+- Features.
+- How It Works.
+- Contact.
+- Login.
+- Get Started button.
+
+### Hero Section
+
+Heading:
+
+"Turning Vegetable Waste into a Greener Tomorrow"
+
+Description:
+
+"SmartVeg connects vegetable markets, collection vehicles, and processing facilities to reduce waste and recover valuable resources."
+
+Buttons:
+
+- Register Waste
+- Explore Platform
+
+Include a relevant vegetable-market image or illustration.
+
+### Features Section
+
+Display feature cards for:
+
+- AI-Assisted Vegetable Classification.
+- Smart Collection Management.
+- Optimized Collection Routes.
+- End-to-End Waste Tracking.
+- Resource Recovery.
+- Environmental Impact Reports.
+
+### How It Works
+
+Display the workflow:
+
+Register → Verify → Assign → Collect → Deliver → Process → Report
+
+### Impact Section
+
+Show:
+
+- Total waste collected.
+- Waste recovered.
+- Collection requests completed.
+- Environmental impact.
+
+All numbers must come from actual backend data or clearly identified demonstration data.
+
+### Footer
+
+Include project information, navigation links, and contact information.
+
+---
+
+# 5. AUTHENTICATION
+
+Create a complete authentication system.
+
+Pages:
+
+- Login.
+- Register.
+- Forgot Password.
+- Reset Password.
+
+Registration fields:
+
+- Full Name.
+- Email.
+- Phone Number.
+- Password.
+- Confirm Password.
+- User Role.
+
+The public registration page must allow only authorized self-registration roles.
+
+Administrator and facility operator accounts should be created by an authorized administrator.
+
+Implement:
+
+- Secure password hashing.
+- JWT-based authentication.
+- Access token validation.
+- Refresh token handling.
+- Protected frontend routes.
+- Protected backend endpoints.
+- Role-based access control.
+- Logout functionality.
+
+Do not store plaintext passwords.
+
+Do not expose authentication secrets or database credentials in frontend code.
+
+---
+
+# 6. DISTRIBUTOR DASHBOARD
+
+Create a responsive dashboard for distributors.
+
+Include:
+
+### Dashboard Overview
+
+- Total waste registered.
+- Pending collection requests.
+- Completed collections.
+- Total waste collected.
+- Recent activity.
+
+### New Waste Request
+
+Create an interactive form containing:
+
+1. Vegetable category.
+2. Estimated quantity in kilograms.
+3. Vegetable condition.
+4. Image upload.
+5. Stall location.
+6. Additional notes.
+
+Allow users to drag and drop an image or select one from their device.
+
+Display an image preview before submission.
+
+After submission:
+
+- Validate the form.
+- Upload the image.
+- Call the backend API.
+- Run AI classification if enabled.
+- Save the request in MySQL.
+- Display the request ID.
+- Show a success message.
+- Update the dashboard.
+
+### Request Tracking
+
+Display:
+
+- Request ID.
+- Vegetable category.
+- Estimated weight.
+- Current status.
+- Assigned vehicle.
+- Expected pickup time.
+- Collection history.
+
+Use a clear status timeline.
+
+---
+
+# 7. DRIVER DASHBOARD
+
+Create a mobile-friendly driver interface.
+
+Drivers should be able to use the interface comfortably on smartphones.
+
+Display:
+
+- Assigned vehicle.
+- Available vehicle capacity.
+- Today's collection route.
+- Number of assigned stops.
+- Completed stops.
+- Remaining stops.
+
+### Collection Route
+
+Display the route on an interactive map.
+
+Each stop should show:
+
+- Distributor name.
+- Stall location.
+- Request ID.
+- Estimated quantity.
+- Collection status.
+
+### Pickup Confirmation
+
+Allow the driver to:
+
+- Open a collection stop.
+- Confirm pickup.
+- Enter actual collected weight.
+- Upload collection proof.
+- Submit pickup confirmation.
+
+Update the backend request status after confirmation.
+
+### Delivery Confirmation
+
+Allow the driver to:
+
+- Select the processing facility.
+- Confirm delivery.
+- Submit delivery details.
+- View the completed route.
+
+The driver must not be able to mark a request as processed.
+
+Only the processing facility operator can confirm processing completion.
+
+---
+
+# 8. MARKET ADMINISTRATOR DASHBOARD
+
+Create a professional administration dashboard.
+
+Use a left sidebar, top navigation bar, and responsive content area.
+
+### Dashboard Statistics
+
+Display:
+
+- Total Waste Collected.
+- Pending Requests.
+- Active Vehicles.
+- Completed Collections.
+- Recovery Rate.
+- Processing Facilities.
+
+### Analytics
+
+Create interactive charts using Recharts.
+
+Include:
+
+- Daily waste collection trend.
+- Weekly collection trend.
+- Monthly waste collection trend.
+- Waste quantity by vegetable category.
+- Waste quantity by market stall.
+- Vehicle utilization.
+- Processing facility performance.
+
+Add date filters and category filters.
+
+### Request Management
+
+Create a table containing:
+
+- Request ID.
+- Distributor.
+- Vegetable Category.
+- Estimated Weight.
+- AI Classification.
+- Condition.
+- Priority.
+- Status.
+- Actions.
+
+Allow administrators to:
+
+- View request details.
+- Verify AI classification.
+- Approve requests.
+- Reject requests.
+- Assign vehicles.
+- Reassign vehicles.
+- View request history.
+
+### Vehicle Management
+
+Display:
+
+- Vehicle Registration Number.
+- Driver.
+- Capacity.
+- Current Load.
+- Availability.
+- Assigned Route.
+
+Prevent assigning a vehicle when the assigned load exceeds its capacity.
+
+### Facility Management
+
+Display:
+
+- Facility Name.
+- Facility Type.
+- Location.
+- Available Capacity.
+- Current Incoming Batches.
+- Processing Status.
+
+### Reports
+
+Provide:
+
+- Daily reports.
+- Weekly reports.
+- Monthly reports.
+- Waste recovery reports.
+- Vehicle utilization reports.
+- Processing reports.
+
+Allow authorized users to export reports as CSV or PDF.
+
+---
+
+# 9. PROCESSING FACILITY DASHBOARD
+
+Create a separate interface for facility operators.
+
+### Incoming Batches
+
+Display:
+
+- Batch ID.
+- Collection Vehicle.
+- Expected Weight.
+- Arrival Time.
+- Waste Category.
+- Distributor Information.
+
+### Batch Inspection
+
+Allow facility operators to:
+
+- Confirm receipt.
+- Enter actual received weight.
+- Record contamination.
+- Enter rejected quantity.
+- Add inspection notes.
+
+### Processing Records
+
+Allow operators to record:
+
+- Processing method.
+- Input quantity.
+- Processing date.
+- Output quantity.
+- Processing status.
+
+Processing methods:
+
+- Composting.
+- Vermicomposting.
+- Biomethanation.
+- Other authorized processing methods.
+
+Do not allow the application to automatically make food-safety decisions based only on an image.
+
+Human inspection must remain part of the workflow.
+
+---
+
+# 10. WASTE CLASSIFICATION SYSTEM
+
+Create an AI-assisted vegetable classification service.
+
+Use PyTorch for image classification.
+
+The initial model should support a configurable list of common vegetables.
+
+Start with approximately 5–8 common vegetable categories.
+
+The system should return:
+
+- Predicted vegetable category.
+- Visible condition classification.
+- Confidence score.
+- Image reference.
+- Classification timestamp.
+
+The system should allow the user or administrator to correct the predicted category.
+
+### AI Integration
+
+Create a separate Python module for the AI model.
+
+Recommended structure:
+
+backend/
+    app/
+        ai/
+            image_classifier.py
+            model_loader.py
+            preprocessing.py
+            schemas.py
+
+The AI service should be called through the FastAPI backend.
+
+Do not expose model files or AI credentials to the frontend.
+
+If a trained model is unavailable, implement a clearly labeled demonstration mode.
+
+Do not pretend that a mock prediction is generated by a trained AI model.
+
+---
+
+# 11. VEHICLE ROUTE OPTIMIZATION
+
+Implement route optimization using Google OR-Tools.
+
+Use the Capacitated Vehicle Routing Problem (CVRP).
+
+Inputs:
+
+- Collection request locations.
+- Estimated waste quantities.
+- Vehicle capacities.
+- Vehicle availability.
+- Processing facility locations.
+- Distance matrix.
+
+Outputs:
+
+- Assigned vehicle.
+- Optimized stop sequence.
+- Total route distance.
+- Estimated collection quantity.
+- Estimated travel time where available.
+
+The route optimizer must prevent vehicles from exceeding their capacity.
+
+Use OpenStreetMap and OSRM for map and routing integration.
+
+If live routing services are unavailable, use a clearly labeled simulated route.
+
+Do not claim that simulated locations represent actual vehicles.
+
+---
+
+# 12. WASTE TRACKING
+
+Every collection request must have a unique request ID.
+
+Every collection batch must have a unique batch ID.
+
+The application must maintain a complete record of the waste lifecycle.
+
+Request lifecycle:
+
+Submitted → Verified → Assigned → Collected → Delivered → Processing → Processed
+
+Additional statuses:
+
+- Rejected.
+- Exception.
+- Failed Pickup.
+
+Each status change must include:
+
+- Previous status.
+- New status.
+- Timestamp.
+- User responsible.
+- Optional notes.
+
+Create a timeline interface for tracking the complete lifecycle.
+
+Do not allow users to skip mandatory workflow stages.
+
+---
+
+# 13. DATABASE DESIGN
+
+Create a normalized MySQL database.
+
+Use SQLAlchemy models and Alembic migrations.
+
+Implement the following tables:
+
+### Users
+
+Fields:
+
+- id
+- name
+- email
+- phone
+- password_hash
+- role
+- is_active
+- created_at
+
+### Markets
+
+Fields:
+
+- id
+- name
+- address
+- latitude
+- longitude
+
+### Distributors
+
+Fields:
+
+- id
+- user_id
+- market_id
+- stall_number
+
+### Waste Requests
+
+Fields:
+
+- id
+- distributor_id
+- vegetable_type
+- estimated_weight
+- condition
+- image_url
+- ai_classification
+- ai_confidence
+- status
+- created_at
+
+### Vehicles
+
+Fields:
+
+- id
+- registration_number
+- capacity_kg
+- availability_status
+
+### Drivers
+
+Fields:
+
+- id
+- user_id
+- vehicle_id
+
+### Batches
+
+Fields:
+
+- id
+- batch_number
+- vehicle_id
+- facility_id
+- total_estimated_weight
+- actual_weight
+- status
+- created_at
+
+### Collections
+
+Fields:
+
+- id
+- request_id
+- batch_id
+- vehicle_id
+- actual_weight
+- pickup_time
+- delivery_time
+- proof_url
+
+### Facilities
+
+Fields:
+
+- id
+- name
+- facility_type
+- capacity
+- address
+- latitude
+- longitude
+
+### Processing Records
+
+Fields:
+
+- id
+- batch_id
+- facility_id
+- accepted_weight
+- rejected_weight
+- processing_method
+- output_quantity
+- completed_at
+
+### Route Assignments
+
+Fields:
+
+- id
+- vehicle_id
+- assigned_date
+- route_sequence
+- route_status
+
+### Notifications
+
+Fields:
+
+- id
+- user_id
+- message
+- notification_type
+- is_read
+- created_at
+
+### Audit Logs
+
+Fields:
+
+- id
+- actor_user_id
+- entity_type
+- entity_id
+- action
+- timestamp
+
+Add appropriate foreign keys, indexes, unique constraints, and relationships.
+
+Use decimal fields for weights and quantities.
+
+Use UTC timestamps for stored records.
+
+Create a Batch table so multiple distributor requests can be collected during one vehicle trip.
+
+Store estimated, collected, received, rejected, and processed weights separately.
+
+These values represent different measurements and must not overwrite one another.
+
+---
+
+# 14. API DEVELOPMENT
+
+Create a well-structured FastAPI application.
+
+Use the following API groups:
+
+Authentication:
+
+/api/auth/register
+/api/auth/login
+/api/auth/refresh
+/api/auth/logout
+/api/auth/me
+
+Distributors:
+
+/api/distributors
+/api/distributors/profile
+
+Waste Requests:
+
+/api/waste-requests
+/api/waste-requests/{id}
+/api/waste-requests/{id}/status
+/api/waste-requests/{id}/history
+
+Collections:
+
+/api/collections
+/api/collections/{id}/pickup
+/api/collections/{id}/delivery
+
+Vehicles:
+
+/api/vehicles
+/api/vehicles/{id}
+/api/vehicles/assignments
+
+Routes:
+
+/api/routes
+/api/routes/optimize
+
+Facilities:
+
+/api/facilities
+/api/facilities/{id}/incoming-batches
+
+Processing:
+
+/api/processing
+/api/processing/{id}
+/api/processing/{id}/complete
+
+AI:
+
+/api/ai/classify-image
+
+Analytics:
+
+/api/analytics/dashboard
+/api/analytics/waste
+/api/analytics/vehicles
+/api/analytics/environment
+
+Notifications:
+
+/api/notifications
+
+Implement pagination, filtering, validation, and appropriate HTTP status codes.
+
+Generate FastAPI Swagger documentation.
+
+---
+
+# 15. UI/UX DESIGN REQUIREMENTS
+
+The application must have a consistent design system.
+
+### Color Palette
+
+Primary Green: #15803D
+
+Dark Green: #14532D
+
+Light Green: #DCFCE7
+
+Background: #F8FAFC
+
+White: #FFFFFF
+
+Text: #1F2937
+
+Secondary Text: #64748B
+
+Use green for important actions and environmental indicators.
+
+Use neutral colors for most backgrounds.
+
+### Design Principles
+
+- Clean and modern.
+- Easy to navigate.
+- Minimal visual clutter.
+- Consistent spacing.
+- Readable typography.
+- Rounded cards.
+- Subtle shadows.
+- Clear buttons.
+- Accessible forms.
+- Consistent status badges.
+- Responsive layouts.
+
+Avoid excessive animations and decorative effects.
+
+### Interactive Elements
+
+Implement:
+
+- Functional navigation.
+- Search.
+- Filters.
+- Sorting.
+- Pagination.
+- Dropdown menus.
+- Modal dialogs.
+- Confirmation dialogs.
+- Toast notifications.
+- Loading indicators.
+- Empty states.
+- Error states.
+- Form validation.
+- Image previews.
+- Interactive charts.
+- Interactive maps.
+- Status timelines.
+
+All visible buttons and controls must perform a meaningful action.
+
+Do not create decorative buttons that do nothing.
+
+---
+
+# 16. RESPONSIVE DESIGN
+
+The application must work on:
+
+- Desktop computers.
+- Laptops.
+- Tablets.
+- Smartphones.
+
+Use Tailwind CSS responsive breakpoints.
+
+### Desktop
+
+Use:
+
+- Sidebar navigation.
+- Multi-column dashboard cards.
+- Wide data tables.
+- Large charts.
+- Interactive map panels.
+
+### Tablet
+
+Use:
+
+- Collapsible sidebar.
+- Two-column layouts.
+- Responsive charts.
+- Horizontally scrollable tables where needed.
+
+### Smartphone
+
+Use:
+
+- Compact top navigation.
+- Mobile navigation drawer.
+- Single-column layouts.
+- Touch-friendly buttons.
+- Responsive forms.
+- Mobile-friendly collection tracking.
+- Simplified dashboard cards.
+
+The driver interface must be especially comfortable on smartphones.
+
+Do not simply shrink the desktop design.
+
+Adapt the layout and interactions for smaller screens.
+
+---
+
+# 17. PROJECT FOLDER STRUCTURE
+
+Create a clean monorepo.
+
+Recommended structure:
+
+smartveg/
+│
+├── frontend/
+│   ├── app/
+│   │   ├── (public)/
+│   │   ├── (auth)/
+│   │   ├── distributor/
+│   │   ├── driver/
+│   │   ├── admin/
+│   │   ├── facility/
+│   │   ├── api/
+│   │   ├── layout.tsx
+│   │   └── page.tsx
+│   │
+│   ├── components/
+│   │   ├── ui/
+│   │   ├── layout/
+│   │   ├── dashboard/
+│   │   ├── forms/
+│   │   ├── charts/
+│   │   └── maps/
+│   │
+│   ├── hooks/
+│   ├── lib/
+│   ├── services/
+│   ├── store/
+│   ├── types/
+│   ├── public/
+│   ├── styles/
+│   └── package.json
+│
+├── backend/
+│   ├── app/
+│   │   ├── api/
+│   │   ├── core/
+│   │   ├── models/
+│   │   ├── schemas/
+│   │   ├── services/
+│   │   ├── repositories/
+│   │   ├── ai/
+│   │   ├── routing/
+│   │   ├── database/
+│   │   ├── utils/
+│   │   └── main.py
+│   │
+│   ├── alembic/
+│   ├── tests/
+│   ├── requirements.txt
+│   └── Dockerfile
+│
+├── docker-compose.yml
+├── .env.example
+├── .gitignore
+├── README.md
+└── LICENSE
+
+You may improve this structure if required, but keep the frontend and backend clearly separated.
+
+---
+
+# 18. DEVELOPMENT ORDER
+
+Build the application in the following order.
+
+Do not attempt to implement everything simultaneously.
+
+## Phase 1: Project Setup
+
+- Initialize the Next.js frontend.
+- Initialize the FastAPI backend.
+- Configure MySQL.
+- Configure SQLAlchemy.
+- Set up Alembic.
+- Create environment variables.
+- Configure frontend-backend communication.
+
+## Phase 2: Authentication
+
+- Implement registration.
+- Implement login.
+- Implement JWT authentication.
+- Implement role-based access.
+- Create protected routes.
+
+## Phase 3: Core Waste Management
+
+- Create distributor dashboard.
+- Implement waste request creation.
+- Implement image upload.
+- Create administrator request management.
+- Implement request verification.
+- Implement request status tracking.
+
+## Phase 4: Vehicle and Collection Management
+
+- Create vehicle management.
+- Implement driver assignments.
+- Implement collection confirmation.
+- Implement batch creation.
+- Implement delivery confirmation.
+
+## Phase 5: Processing Facility
+
+- Create facility dashboard.
+- Implement incoming batch management.
+- Implement inspection.
+- Implement processing records.
+- Implement processing completion.
+
+## Phase 6: AI and Optimization
+
+- Integrate vegetable image classification.
+- Implement human verification.
+- Implement route optimization.
+- Integrate map visualization.
+
+## Phase 7: Analytics and Reports
+
+- Create dashboard charts.
+- Implement collection reports.
+- Implement processing reports.
+- Implement environmental impact metrics.
+- Implement CSV and PDF exports.
+
+## Phase 8: Final Improvements
+
+- Add notifications.
+- Improve responsive layouts.
+- Add loading and error states.
+- Test all user roles.
+- Validate permissions.
+- Test database relationships.
+- Improve performance.
+- Prepare deployment configuration.
+
+---
+
+# 19. DEMONSTRATION DATA
+
+Create a seed script for demonstration data.
+
+Include:
+
+- 25 distributors.
+- 3 collection vehicles.
+- 5 drivers.
+- 2 processing facilities.
+- Multiple vegetable categories.
+- Sample collection requests.
+- Sample batches.
+- Sample processing records.
+
+Use realistic but clearly labeled simulated data.
+
+The dashboard must calculate statistics from the database.
+
+Do not hardcode dashboard numbers into the frontend.
+
+Do not represent simulated data as actual real-world collection data.
+
+Create sample accounts for each user role.
+
+Store demonstration credentials in the README or a separate development-only seed document.
+
+Never use demonstration passwords in production.
+
+---
+
+# 20. TESTING AND VALIDATION
+
+Implement tests for:
+
+- Authentication.
+- Role-based permissions.
+- Waste request creation.
+- Vehicle capacity validation.
+- Vehicle assignment.
+- Collection confirmation.
+- Facility receipt.
+- Processing completion.
+- Database relationships.
+- Route optimization inputs.
+
+Ensure that:
+
+- Unauthorized users cannot access protected endpoints.
+- Drivers cannot assign vehicles.
+- Distributors cannot modify processing records.
+- Vehicle capacity cannot be exceeded.
+- A batch cannot be marked as processed without a processing record.
+- Estimated weight and actual weight remain separate.
+- Every status change is recorded.
+- Invalid form submissions return meaningful errors.
+
+---
+
+# 21. FINAL DELIVERABLES
+
+The final project must include:
+
+1. Complete responsive Next.js frontend.
+2. Complete FastAPI backend.
+3. MySQL database integration.
+4. SQLAlchemy models.
+5. Alembic migrations.
+6. Authentication and role-based permissions.
+7. Distributor dashboard.
+8. Driver dashboard.
+9. Administrator dashboard.
+10. Processing facility dashboard.
+11. Waste registration and tracking.
+12. Vehicle assignment and route optimization.
+13. AI image classification integration.
+14. Analytics and reporting.
+15. Sample database seed script.
+16. Environment variable example.
+17. Docker configuration.
+18. README with setup instructions.
+19. API documentation.
+20. Testing instructions.
+
+The application must be runnable locally.
+
+Provide all required commands to install dependencies, configure the database, run migrations, seed sample data, start the backend, and start the frontend.
+
+---
+
+# 22. IMPORTANT DEVELOPMENT INSTRUCTIONS
+
+Follow these rules throughout development:
+
+1. Build the actual application, not just a design mockup.
+2. Use the specified technology stack.
+3. Use MySQL as the primary database.
+4. Connect every major frontend feature to a real backend API.
+5. Use reusable React components.
+6. Keep business logic in the FastAPI backend.
+7. Keep AI logic in separate Python modules.
+8. Keep database access inside the backend.
+9. Never expose database credentials in frontend code.
+10. Do not use fake authentication.
+11. Do not hardcode dashboard statistics.
+12. Do not make every user an administrator.
+13. Do not use simulated AI predictions without labeling them.
+14. Do not claim that mock vehicle locations are real GPS data.
+15. Do not allow invalid workflow transitions.
+16. Use proper loading, error, and success states.
+17. Make the application responsive.
+18. Keep the interface simple and user-friendly.
+19. Maintain consistent naming conventions.
+20. Write clean, maintainable, documented code.
+
+If an external service requires API credentials, provide an environment variable placeholder and a working development fallback.
+
+Do not stop after creating the frontend.
+
+Complete the database, backend APIs, authentication, and core workflows.
+
+If the entire project is too large to generate in one step, complete it in the development phases above.
+
+At the end of each phase, explain what was implemented, what files were created, and how to test it.
+
+Begin by examining the current project directory.
+
+If the directory is empty, initialize the project.
+
+If an existing project is present, inspect its structure before modifying it.
+
+Then start Phase 1 and proceed systematically until the complete SmartVeg application is functional.
