@@ -118,13 +118,13 @@ export default function LoginPage() {
           <h1 className="text-2xl font-bold text-ink">Welcome Back</h1>
           <p className="mt-1 text-sm text-muted">Sign in to continue</p>
 
-          <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4">
+          <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4" autoComplete="off">
             <Field label="Email Address" error={errors.email?.message} required>
               <div className="relative">
                 <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
                 <Input
                   type="email"
-                  autoComplete="email"
+                  autoComplete="off"
                   placeholder="you@example.com"
                   className="pl-10"
                   {...register("email")}
@@ -135,7 +135,7 @@ export default function LoginPage() {
               <div className="relative">
                 <Input
                   type={showPassword ? "text" : "password"}
-                  autoComplete="current-password"
+                  autoComplete="off"
                   placeholder="••••••••"
                   className="pr-10"
                   {...register("password")}

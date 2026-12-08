@@ -72,7 +72,6 @@ SmartVeg/
 │   ├── store/          # Zustand auth store
 │   └── types/          # shared TypeScript types
 ├── docker-compose.yml  # mysql + backend + frontend
-└── .env.example
 ```
 
 ---
@@ -81,8 +80,12 @@ SmartVeg/
 
 Requires Docker Desktop.
 
+Create a local `.env` in the repository root before starting Compose. Keep it
+out of source control and set a unique `JWT_SECRET_KEY`; backend setting names
+and defaults are documented in `backend/app/core/config.py`. Compose's database
+credentials are for local development only.
+
 ```bash
-cp .env.example .env          # then edit JWT_SECRET_KEY for anything non-local
 docker compose up --build
 ```
 
@@ -111,12 +114,14 @@ pip install -r requirements-dev.txt   # lightweight: no torch/ortools, AI runs i
 # or, for the full AI stack:
 # pip install -r requirements.txt
 
-cp ../.env.example .env           # adjust DATABASE_URL if needed
-
 alembic upgrade head
 python -m app.seed
 uvicorn app.main:app --reload
 ```
+
+The backend reads `.env` from the repository root. Create/edit it there if you
+need to override the defaults (for example `DATABASE_URL` or
+`JWT_SECRET_KEY`).
 
 MySQL is the primary database. If the server is unreachable **and**
 `ENVIRONMENT=development`, the app logs a warning and falls back to a local SQLite
@@ -138,7 +143,11 @@ Frontend runs at http://localhost:3000 and talks to the API at
 
 ## Environment variables
 
-See [.env.example](.env.example) for the full list. The important ones:
+Backend settings and defaults are defined in
+[`backend/app/core/config.py`](backend/app/core/config.py). The frontend's
+local-only settings are listed in
+[`frontend/.env.local.example`](frontend/.env.local.example); production setup
+is documented in [`DEPLOYMENT.md`](DEPLOYMENT.md). Important settings include:
 
 | Variable | Purpose |
 | --- | --- |

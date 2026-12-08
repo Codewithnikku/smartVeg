@@ -19,16 +19,17 @@ cd E:\SmartVeg
 
 ### Option A: Run with Docker (Recommended)
 
-1. Create the backend environment file:
+1. Create a local environment file in the repository root if one does not exist:
 
 ```powershell
-Copy-Item .env.example .env
+if (-not (Test-Path .env)) { New-Item -Path .env -ItemType File }
 ```
 
-Skip this command if `.env` already exists.
+Keep `.env` out of source control. Add a unique `JWT_SECRET_KEY` for any shared
+environment; backend settings and defaults are in
+`backend\app\core\config.py`.
 
-2. Optional: change `JWT_SECRET_KEY` in `.env` for a secure or shared deployment.
-3. Build and start all services:
+2. Build and start all services:
 
 ```powershell
 docker compose up --build
@@ -36,7 +37,7 @@ docker compose up --build
 
 Docker Compose starts MySQL, runs database migrations, seeds demo data, starts the backend, and starts the frontend.
 
-4. Open the application:
+3. Open the application:
 
 | Service               | Address                      |
 | --------------------- | ---------------------------- |
@@ -45,7 +46,7 @@ Docker Compose starts MySQL, runs database migrations, seeds demo data, starts t
 | Swagger documentation | http://localhost:8000/docs   |
 | Health check          | http://localhost:8000/health |
 
-5. Stop the services:
+4. Stop the services:
 
 ```powershell
 docker compose down
@@ -101,22 +102,24 @@ For the full AI and route-optimization dependencies:
 pip install -r requirements.txt
 ```
 
-5. Copy the environment configuration into the backend folder:
+5. Ensure the repository-root `.env` exists:
 
 ```powershell
-Copy-Item ..\.env.example .env
+if (-not (Test-Path ..\.env)) { New-Item -Path ..\.env -ItemType File }
 ```
 
-Skip this step if `backend\.env` already exists.
+The backend reads settings from this repository-root file. Keep any existing
+settings and add or update only the values you need.
 
-For SQLite without MySQL, open `backend\.env` and set:
+For SQLite without MySQL, open `..\.env` from the backend folder and set:
 
 ```env
 ENVIRONMENT=development
 DATABASE_URL=sqlite:///./smartveg_dev.db
 ```
 
-For MySQL, keep the example `DATABASE_URL` or change it to your local MySQL server.
+For MySQL, set `DATABASE_URL` in the repository-root `.env` to your local MySQL
+connection string.
 
 6. Prepare the database:
 
